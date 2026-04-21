@@ -16,10 +16,34 @@
       end-to-end from a single prompt, committed to git, and pushed to GitHub
       without me ever leaving the terminal. Small, but a fun milestone.
     </p>
+    <button type="button" class="cta" id="celebrate">Celebrate</button>
     <footer class="meta">
       <span class="dot" aria-hidden="true"></span>
       Built with Claude Code
     </footer>
   </main>
+  <div class="toast" id="toast" role="status" aria-live="polite">Well done!</div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    (() => {
+      const button = document.getElementById('celebrate');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      button.addEventListener('click', () => {
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 140,
+            spread: 80,
+            startVelocity: 45,
+            origin: { y: 0.75 },
+            colors: ['#6366f1', '#a5b4fc', '#38bdf8', '#f472b6', '#fbbf24'],
+          });
+        }
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      });
+    })();
+  </script>
 </body>
 </html>
